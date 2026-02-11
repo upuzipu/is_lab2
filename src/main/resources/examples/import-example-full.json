@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Siegfried",
+    "age": 80,
+    "character": "GOOD",
+    "type": "AIR",
+    "color": "BROWN",
+    "coordinates": {"x": 12.5, "y": 100},
+    "cave": {"depth": 30.0, "numberOfTreasures": 75},
+    "killer": {
+      "name": "Sigurd",
+      "eyeColor": "BLACK",
+      "hairColor": "BLACK",
+      "location": {"x": 1, "y": 2, "z": 3.0},
+      "height": 1.85,
+      "weight": 80.0,
+      "passportID": "AB1234567"
+    },
+    "head": {"size": 4.0, "eyesCount": 2}
+  },
+  {
+    "name": "Fafnir",
+    "age": 400,
+    "character": "CUNNING",
+    "type": "UNDERGROUND",
+    "color": "BLACK",
+    "coordinates": {"x": -50.0, "y": -100},
+    "cave": {"depth": 200.0, "numberOfTreasures": 2000},
+    "killer": {
+      "name": "Reginn",
+      "eyeColor": "BROWN",
+      "hairColor": "BROWN",
+      "location": {"x": 0, "y": 0, "z": 0},
+      "height": 1.70,
+      "weight": 65.5,
+      "passportID": "CD9876543"
+    },
+    "head": {"size": 6.5, "eyesCount": 3}
+  }
+]

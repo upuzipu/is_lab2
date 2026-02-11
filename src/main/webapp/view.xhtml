@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>View Dragon</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            .info-section {
+                margin-bottom: 20px;
+            }
+            .info-label {
+                font-weight: bold;
+                display: inline-block;
+                width: 150px;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <f:metadata>
+            <f:viewParam name="id" value="#{dragonBean.viewDragonId}"/>
+            <f:event type="preRenderView" listener="#{dragonBean.loadDragonForView()}"/>
+        </f:metadata>
+        <h1>Dragon Details</h1>
+
+        <div class="info-section">
+            <div><span class="info-label">ID:</span> #{dragonBean.selectedDragon.id}</div>
+            <div><span class="info-label">Name:</span> #{dragonBean.selectedDragon.name}</div>
+            <div><span class="info-label">Age:</span> #{dragonBean.selectedDragon.age}</div>
+            <div><span class="info-label">Type:</span> #{dragonBean.selectedDragon.type}</div>
+            <div><span class="info-label">Character:</span> #{dragonBean.selectedDragon.character}</div>
+            <div><span class="info-label">Color:</span> #{dragonBean.selectedDragon.color}</div>
+            <div><span class="info-label">Creation Date:</span> #{dragonBean.selectedDragon.creationDate}</div>
+        </div>
+
+        <h3>Coordinates</h3>
+        <div class="info-section">
+            <div><span class="info-label">X:</span> #{dragonBean.selectedDragon.coordinates.x}</div>
+            <div><span class="info-label">Y:</span> #{dragonBean.selectedDragon.coordinates.y}</div>
+        </div>
+
+        <h3>Cave</h3>
+        <div class="info-section">
+            <div><span class="info-label">Depth:</span> #{dragonBean.selectedDragon.cave.depth}</div>
+            <div><span class="info-label">Treasures:</span> #{dragonBean.selectedDragon.cave.numberOfTreasures}</div>
+        </div>
+
+        <h3>Head</h3>
+        <div class="info-section" rendered="#{dragonBean.selectedDragon.head != null}">
+            <div><span class="info-label">Size:</span> #{dragonBean.selectedDragon.head.size}</div>
+            <div><span class="info-label">Eyes Count:</span> #{dragonBean.selectedDragon.head.eyesCount}</div>
+        </div>
+        <div class="info-section" rendered="#{dragonBean.selectedDragon.head == null}">—</div>
+
+        <h:button value="Edit" outcome="edit">
+            <f:param name="id" value="#{dragonBean.selectedDragon.id}"/>
+        </h:button>
+        <h:button value="Close" onclick="window.close(); return false;"/>
+    </h:body>
+</html>
+

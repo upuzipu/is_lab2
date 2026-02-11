@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Import Dragons</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            .menu a { margin-right: 15px; padding: 10px 15px; text-decoration: none; background-color: #4CAF50; color: white; border-radius: 4px; }
+            .menu a:hover { background-color: #45a049; }
+            .menu { margin-bottom: 20px; }
+            .section { margin-bottom: 24px; padding: 16px; background: #f5f5f5; border-radius: 4px; }
+        </style>
+    </h:head>
+    <h:body>
+        <f:metadata>
+            <f:event type="preRenderView" listener="#{importBean.loadImportHistory()}"/>
+        </f:metadata>
+
+        <div class="menu">
+            <h:link outcome="index" value="Main menu"/>
+            <h:link outcome="dragons" value="Dragons List"/>
+            <h:link outcome="create" value="Create Dragon"/>
+            <h:link outcome="import" value="Import"/>
+        </div>
+
+        <h1>Import Dragons from JSON</h1>
+
+        <div class="section">
+            <p>Загрузите JSON-файл с массивом объектов драконов. Обязательны: name, age, character, coordinates, cave. Поле head можно не указывать (опционально).</p>
+            <pre>[{ "name": "Dragon1", "age": 100, "character": "GOOD", "type": "FIRE", "color": "BROWN",
+  "coordinates": {"x": 1.0, "y": 2},
+  "cave": {"depth": 10.5, "numberOfTreasures": 50} }]</pre>
+            <p>Опционально: "head": {"size": 5.0, "eyesCount": 2}.</p>
+
+            <p><strong>Проверка ролей:</strong> задайте «Текущий пользователь» и «Как администратор» — они сохраняются при отправке формы импорта.</p>
+            <h:form enctype="multipart/form-data" id="importForm">
+                <p:panelGrid columns="2">
+                    <h:outputLabel for="currentUserId" value="Текущий пользователь (для проверки):"/>
+                    <h:inputText id="currentUserId" value="#{importBean.currentUserId}" size="20"/>
+                    <h:outputLabel for="isAdmin" value="Как администратор (видеть все операции):"/>
+                    <h:selectBooleanCheckbox id="isAdmin" value="#{importBean.admin}"/>
+                </p:panelGrid>
+                <p:fileUpload value="#{importBean.file}"
+                              mode="simple"
+                              accept=".json,application/json"
+                              label="Choose file"
+                              required="false"/>
+                <p:commandButton value="Import" action="#{importBean.importFile()}" ajax="false"/>
+            </h:form>
+        </div>
+
+        <h2>Import History</h2>
+        <h:form id="historyForm">
+            <p:dataTable id="historyTable" value="#{importBean.importHistory}" var="op" emptyMessage="Нет операций импорта">
+                <p:column headerText="ID">
+                    <h:outputText value="#{op.id}"/>
+                </p:column>
+                <p:column headerText="Status">
+                    <h:outputText value="#{op.status}"/>
+                </p:column>
+                <p:column headerText="User">
+                    <h:outputText value="#{op.userId}"/>
+                </p:column>
+                <p:column headerText="Added">
+                    <h:outputText value="#{op.addedCount}"/>
+                </p:column>
+                <p:column headerText="Started">
+                    <h:outputText value="#{op.startedAt}">
+                        <f:convertDateTime pattern="yyyy-MM-dd HH:mm:ss"/>
+                    </h:outputText>
+                </p:column>
+                <p:column headerText="Error">
+                    <h:outputText value="#{op.errorMessage}"/>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+
+        <p:messages/>
+    </h:body>
+</html>

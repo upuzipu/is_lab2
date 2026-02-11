@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Special Operations</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            .operation-section {
+                margin-bottom: 30px;
+                padding: 15px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: inline-block;
+                width: 200px;
+            }
+            .menu {
+                margin-bottom: 20px;
+            }
+            .menu a {
+                margin-right: 15px;
+                padding: 10px 15px;
+                text-decoration: none;
+                background-color: #4CAF50;
+                color: white;
+                border-radius: 4px;
+            }
+            .menu a:hover {
+                background-color: #45a049;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="menu">
+            <h:link outcome="index" value="Main menu"/>
+        </div>
+        <h1>Special Operations</h1>
+
+        <div class="operation-section">
+            <h2>Delete Dragon by Type</h2>
+            <h:form>
+                <div class="form-group">
+                    <h:outputLabel for="type" value="Dragon Type:"/>
+                    <h:selectOneMenu id="type" value="#{specialOperationsBean.selectedType}" required="false">
+                        <f:selectItem itemLabel="— Select type —" noSelectionOption="true"/>
+                        <f:selectItems value="#{specialOperationsBean.dragonTypes}" var="type" 
+                                       itemLabel="#{type}" itemValue="#{type}"/>
+                    </h:selectOneMenu>
+                </div>
+                <h:commandButton value="Delete" action="#{specialOperationsBean.deleteDragonByType()}"/>
+            </h:form>
+        </div>
+
+        <div class="operation-section">
+            <h2>Find Dragons by Name Prefix</h2>
+            <h:form>
+                <div class="form-group">
+                    <h:outputLabel for="prefix" value="Name Prefix:"/>
+                    <h:inputText id="prefix" value="#{specialOperationsBean.namePrefix}"/>
+                </div>
+                <h:commandButton value="Search" action="#{specialOperationsBean.findByNamePrefix()}"/>
+            </h:form>
+            <h:dataTable value="#{specialOperationsBean.namePrefixResults}" var="dragon" rendered="#{not empty specialOperationsBean.namePrefixResults}">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{dragon.id}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Name</f:facet>
+                    #{dragon.name}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Age</f:facet>
+                    #{dragon.age}
+                </h:column>
+            </h:dataTable>
+        </div>
+
+        <div class="operation-section">
+            <h2>Get Unique Characters</h2>
+            <p>Click the button to load unique character values from dragons. The list appears below.</p>
+            <h:form>
+                <h:commandButton value="Get Unique Characters" action="#{specialOperationsBean.loadUniqueCharacters()}"/>
+            </h:form>
+            <h:dataTable value="#{specialOperationsBean.uniqueCharacters}" var="character" 
+                         rendered="#{not empty specialOperationsBean.uniqueCharacters}">
+                <h:column>
+                    <f:facet name="header">Character</f:facet>
+                    #{character}
+                </h:column>
+            </h:dataTable>
+        </div>
+
+        <div class="operation-section">
+            <h2>Create Killer Team</h2>
+            <p>Add members below, then click "Create Team" to save them to the database. The "Add Member" fields are only validated when you click "Add Member".</p>
+            <h:form id="formAddMember">
+                <div class="form-group">
+                    <h:outputLabel for="teamName" value="Team Name:"/>
+                    <h:inputText id="teamName" value="#{specialOperationsBean.teamName}"/>
+                </div>
+                <h3>Team Members (to add)</h3>
+                <h:dataTable value="#{specialOperationsBean.teamMembers}" var="member">
+                    <h:column>
+                        <f:facet name="header">Name</f:facet>
+                        #{member.name}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Hair Color</f:facet>
+                        #{member.hairColor}
+                    </h:column>
+                </h:dataTable>
+                <h3>Add Member</h3>
+                <div class="form-group">
+                    <h:outputLabel for="memberName" value="Name: *"/>
+                    <h:inputText id="memberName" value="#{specialOperationsBean.newTeamMember.name}" required="true"/>
+                </div>
+                <div class="form-group">
+                    <h:outputLabel for="memberHairColor" value="Hair Color: *"/>
+                    <h:selectOneMenu id="memberHairColor" value="#{specialOperationsBean.newTeamMember.hairColor}" required="true">
+                        <f:selectItems value="#{dragonBean.colors}" var="color" itemLabel="#{color}" itemValue="#{color}"/>
+                    </h:selectOneMenu>
+                </div>
+                <h:commandButton value="Add Member" action="#{specialOperationsBean.addTeamMember()}"/>
+            </h:form>
+            <h:form id="formCreateTeam">
+                <h:commandButton value="Create Team" action="#{specialOperationsBean.createKillerTeam()}"/>
+            </h:form>
+        </div>
+
+        <div class="operation-section">
+            <h2>People in database (persons table)</h2>
+            <p>All saved persons (e.g. from &quot;Create Team&quot;) are stored in the <code>persons</code> table. Click to load the list.</p>
+            <h:form>
+                <h:commandButton value="Load list" action="#{specialOperationsBean.loadAllPersons()}"/>
+            </h:form>
+            <h:dataTable value="#{specialOperationsBean.allPersons}" var="p" rendered="#{not empty specialOperationsBean.allPersons}" style="margin-top: 10px;">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{p.id}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Name</f:facet>
+                    #{p.name}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Team name</f:facet>
+                    #{p.teamName}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Hair Color</f:facet>
+                    #{p.hairColor}
+                </h:column>
+            </h:dataTable>
+        </div>
+
+        <p:messages id="messages" showDetail="true" showSummary="true" autoUpdate="true"/>
+    </h:body>
+</html>
+

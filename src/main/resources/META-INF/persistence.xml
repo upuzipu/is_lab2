@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="dragonPU" transaction-type="JTA">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <jta-data-source>${jta.datasource.jndi}</jta-data-source>
+        <class>ru.ifmo.lab1.model.Dragon</class>
+        <class>ru.ifmo.lab1.model.DragonCave</class>
+        <class>ru.ifmo.lab1.model.DragonHead</class>
+        <class>ru.ifmo.lab1.model.Person</class>
+        <class>ru.ifmo.lab1.model.ImportOperation</class>
+        <properties>
+            <property name="jakarta.persistence.schema-generation.database.action" value="update"/>
+            <property name="eclipselink.logging.level" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="true"/>
+            <!-- Ensure EclipseLink uses container JTA on WildFly -->
+            <property name="eclipselink.target-server" value="JBoss"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+

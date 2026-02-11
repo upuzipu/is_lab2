@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WildFly only: binds jdbc/dragonDS to java:jboss/datasources/DragonDS. Payara ignores this. -->
+<jboss-web xmlns="http://www.jboss.com/xml/ns/javaee"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.jboss.com/xml/ns/javaee http://www.jboss.org/schema/jbossas/jboss-web_14_0.xsd">
+    <resource-ref>
+        <res-ref-name>jdbc/dragonDS</res-ref-name>
+        <lookup-name>java:jboss/datasources/dragonDS</lookup-name>
+    </resource-ref>
+</jboss-web>

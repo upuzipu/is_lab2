@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Одинокий",
+    "age": 100,
+    "character": "GOOD",
+    "type": "FIRE",
+    "color": "BLACK",
+    "coordinates": {"x": 1.0, "y": 10},
+    "cave": {"depth": 99.9, "numberOfTreasures": 7}
+  },
+  {
+    "name": "Одинокий",
+    "age": 200,
+    "character": "EVIL",
+    "type": "WATER",
+    "color": "BROWN",
+    "coordinates": {"x": 2.0, "y": 20},
+    "cave": {"depth": 99.9, "numberOfTreasures": 7}
+  }
+]

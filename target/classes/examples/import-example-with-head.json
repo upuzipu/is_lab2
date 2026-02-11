@@ -1,0 +1,4 @@
+[
+  {"name":"Draco","age":150,"character":"GOOD","type":"WATER","color":"YELLOW","coordinates":{"x":-10.25,"y":50},"cave":{"depth":20,"numberOfTreasures":100},"head":{"size":3.5,"eyesCount":2}},
+  {"name":"Hydra","age":200,"character":"EVIL","type":"UNDERGROUND","color":"ORANGE","coordinates":{"x":5,"y":-30},"cave":{"depth":75,"numberOfTreasures":500},"head":{"size":2,"eyesCount":4}}
+]

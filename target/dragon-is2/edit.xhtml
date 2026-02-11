@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Edit Dragon</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: inline-block;
+                width: 150px;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <f:metadata>
+            <f:viewParam name="id" value="#{dragonBean.viewDragonId}"/>
+            <f:event type="preRenderView" listener="#{dragonBean.loadDragonForView()}"/>
+        </f:metadata>
+        <h1>Edit Dragon</h1>
+
+        <h:form>
+            <div class="form-group">
+                <h:outputLabel for="id" value="ID:"/>
+                <h:outputText id="id" value="#{dragonBean.selectedDragon.id}"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="name" value="Name: *"/>
+                <h:inputText id="name" value="#{dragonBean.selectedDragon.name}" required="true"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="age" value="Age: *"/>
+                <h:inputText id="age" value="#{dragonBean.selectedDragon.age}" required="true">
+                    <f:validateLongRange minimum="1"/>
+                </h:inputText>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="character" value="Character: *"/>
+                <h:selectOneMenu id="character" value="#{dragonBean.selectedDragon.character}" required="true">
+                    <f:selectItems value="#{dragonBean.dragonCharacters}" var="char" 
+                                   itemLabel="#{char}" itemValue="#{char}"/>
+                </h:selectOneMenu>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="type" value="Type:"/>
+                <h:selectOneMenu id="type" value="#{dragonBean.selectedDragon.type}">
+                    <f:selectItem itemLabel="-- Select --" itemValue=""/>
+                    <f:selectItems value="#{dragonBean.dragonTypes}" var="type" 
+                                   itemLabel="#{type}" itemValue="#{type}"/>
+                </h:selectOneMenu>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="color" value="Color:"/>
+                <h:selectOneMenu id="color" value="#{dragonBean.selectedDragon.color}">
+                    <f:selectItem itemLabel="-- Select --" itemValue=""/>
+                    <f:selectItems value="#{dragonBean.colors}" var="color" 
+                                   itemLabel="#{color}" itemValue="#{color}"/>
+                </h:selectOneMenu>
+            </div>
+
+            <h:commandButton value="Update" action="#{dragonBean.updateDragon()}"/>
+            <h:commandButton value="Cancel" onclick="window.close(); return false;"/>
+        </h:form>
+
+        <p:messages/>
+    </h:body>
+</html>
+

@@ -1,0 +1,4 @@
+[
+  {"name":"Smaug","age":500,"character":"EVIL","type":"FIRE","color":"BLACK","coordinates":{"x":100.5,"y":200},"cave":{"depth":150,"numberOfTreasures":1000}},
+  {"name":"Alduin","age":300,"character":"CUNNING","type":"AIR","color":"BROWN","coordinates":{"x":0,"y":0},"cave":{"depth":50.5,"numberOfTreasures":250}}
+]
