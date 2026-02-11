@@ -77,7 +77,6 @@ public class DragonImportDto {
         private Color hairColor;
         private LocationDto location;
         private Double height;
-        /** Number to accept both integer (80) and decimal (65.5) from JSON */
         private Number weight;
         private String passportID;
 
